@@ -1,4 +1,5 @@
 import { useState, useId } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart,
@@ -50,10 +51,10 @@ export function TeddyBear() {
     localStorage.setItem('marie-teddy-hugs', newCount.toString());
 
     const messages = [
-      'Suraj sends an infinite warm hug across the sea to Marie!',
-      'Babu feels safe, happy, and so loved right now.',
-      'A warm embrace straight to your heart across every mile.',
-      'Squeezing tight! You are Suraj’s favourite person.',
+      'Sending a huge hug all the way to you, Marie!',
+      'Babu Bear is officially squeezed and happy.',
+      'One giant virtual bear hug, delivered.',
+      'Consider this an IOU for the real giant teddy.',
     ];
     setHugSpeechText(messages[Math.floor(Math.random() * messages.length)]);
 
@@ -75,7 +76,7 @@ export function TeddyBear() {
         localStorage.setItem('marie-teddy-hugs', nc.toString());
         return nc;
       });
-      setConsoleActionText('Suraj sends an infinite warm hug to Babu!');
+      setConsoleActionText('Babu Bear sends a giant hug!');
       setIsPetJumping(true);
       setTimeout(() => setIsPetJumping(false), 500);
     } else if (type === 'feed') {
@@ -126,9 +127,8 @@ export function TeddyBear() {
         </h2>
 
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#93546D] sm:text-base font-serif italic">
-          “You wished for a big fluffy teddy bear. Since miles keep me from
-          handing it to you today, I built this gentle giant for you — guaranteed
-          for infinite cuddles, warmth, and bedtime protection.”
+          “You said you wanted a giant fluffy teddy bear. Since I can't hand you
+          a real one today, here's a digital Babu Bear to keep you company for now.”
         </p>
 
         {/* Mode Selector Tabs */}
@@ -855,25 +855,27 @@ export function TeddyBear() {
       )}
 
       {/* MODAL: OFFICIAL ADOPTION & CARE CERTIFICATE */}
-      <AnimatePresence>
-        {showCertificate && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            data-modal="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md"
-            onClick={() => setShowCertificate(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.92, y: 18 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.94 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg overflow-hidden rounded-3xl border-4 border-[#e9b384] bg-[#FFFBF7] p-7 text-[#522b1a] shadow-2xl sm:p-9"
-            >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {showCertificate && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                data-modal="true"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-md"
+                onClick={() => setShowCertificate(false)}
+              >
+                <motion.div
+                  initial={{ scale: 0.92, y: 18 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={{ scale: 0.94 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative my-auto max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border-4 border-[#e9b384] bg-[#FFFBF7] p-6 text-[#522b1a] shadow-2xl sm:p-8"
+                >
               {/* Ornate Frame Border */}
               <div className="pointer-events-none absolute inset-3 rounded-2xl border-2 border-dashed border-[#e9b384]/60" />
 
@@ -883,7 +885,7 @@ export function TeddyBear() {
                 </div>
 
                 <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#a0623a]">
-                  Official Certificate of Long-Distance Snuggles
+                  Official Babu Bear Certificate
                 </p>
 
                 <h3 className="mt-1 font-cinzel text-2xl font-bold text-[#451e0e] sm:text-3xl">
@@ -891,7 +893,7 @@ export function TeddyBear() {
                 </h3>
 
                 <p className="mt-2 font-serif text-xs italic text-[#7c4d32] sm:text-sm">
-                  This certifies that Babu Bear has been officially handcrafted & adopted for:
+                  Officially reserved and adopted for:
                 </p>
 
                 <div className="my-4 rounded-xl border border-[#ecd2ba] bg-[#fff6ee] py-2.5">
@@ -899,24 +901,22 @@ export function TeddyBear() {
                     Marie
                   </p>
                   <p className="text-xs text-[#a0623a] font-medium">
-                    (Our Beloved Penguin · Marie Gold Biscuit · Babu)
+                    (Penguin · Marie Gold Biscuit · Babu)
                   </p>
                 </div>
 
                 <div className="space-y-2 text-left font-serif text-xs leading-relaxed text-[#5c3722] sm:text-[13px]">
                   <p>
-                    <strong>1. Lifetime Snuggle Warranty:</strong> Guaranteed to provide
-                    infinite warmth, bedtime protection, and sweet dreams across every mile.
+                    <strong>1. Unlimited Hugs:</strong> Always on standby whenever you
+                    need a quick mood boost or something soft to squeeze.
                   </p>
                   <p>
-                    <strong>2. Emergency Hug Protocol:</strong> Whenever you feel
-                    tired, stressed, or miss home, squeeze this plushie in your mind
-                    and know Suraj is wishing you the best.
+                    <strong>2. Long-Distance Backup:</strong> Whenever you're tired,
+                    stressed, or miss home, tap for a hug and remember I'm cheering for you.
                   </p>
                   <p>
-                    <strong>3. Physical Promise:</strong> This virtual giant teddy will be
-                    superseded by a real 6-foot giant fluffy teddy bear in person on the day
-                    we meet.
+                    <strong>3. The Real Deal:</strong> This digital bear gets upgraded
+                    to a real 6-foot fluffy teddy bear the day we finally meet.
                   </p>
                 </div>
 
@@ -932,7 +932,7 @@ export function TeddyBear() {
 
                   <div>
                     <span className="block text-[9px] uppercase tracking-wider text-[#a0623a]">
-                      Issued With Love By
+                      From
                     </span>
                     <span className="font-semibold text-[#451e0e]">
                       Suraj
@@ -943,15 +943,17 @@ export function TeddyBear() {
                 <button
                   type="button"
                   onClick={() => setShowCertificate(false)}
-                  className="mt-6 rounded-full bg-gradient-to-r from-[#d97706] to-[#b45309] px-7 py-2.5 text-xs font-semibold text-white shadow-md transition hover:scale-105"
+                  className="mt-6 rounded-full bg-gradient-to-r from-[#d97706] to-[#b45309] px-7 py-2.5 text-xs font-semibold text-white shadow-md transition hover:scale-105 cursor-pointer"
                 >
-                  Keep in My Heart
+                  Got it!
                 </button>
               </div>
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+    )}
     </div>
   );
 }

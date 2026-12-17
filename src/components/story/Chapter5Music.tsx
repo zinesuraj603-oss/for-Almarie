@@ -72,7 +72,7 @@ export function Chapter5Music({
         </h2>
 
         <p className="mx-auto mt-3 max-w-md font-serif text-sm italic text-[#92566D] sm:text-base">
-          “Music has a way of saying all the things words can never completely hold.”
+          “Some songs just fit the mood better than anything you could say.”
         </p>
       </div>
 
@@ -213,7 +213,7 @@ export function Chapter5Music({
 
         <div className="mt-5 flex items-center justify-center gap-2 text-xs text-[#874A62] font-serif italic">
           <Sparkles className="h-3.5 w-3.5 text-pink-400" />
-          <span>Always bringing comfort through the headphones</span>
+          <span>Always a good vibe with headphones on</span>
           <Sparkles className="h-3.5 w-3.5 text-pink-400" />
         </div>
       </div>

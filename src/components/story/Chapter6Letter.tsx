@@ -57,7 +57,7 @@ export function Chapter6Letter({ onNext, onPrev }: Chapter6LetterProps) {
         </h2>
 
         <p className="mx-auto mt-3 max-w-md font-serif text-sm italic text-[#92566D] sm:text-base">
-          “Words written with genuine care, across every mile between us.”
+          “Just a few honest thoughts for your birthday.”
         </p>
       </div>
 
@@ -89,7 +89,7 @@ export function Chapter6Letter({ onNext, onPrev }: Chapter6LetterProps) {
               </h3>
 
               <p className="mt-2 text-xs font-serif italic text-[#874A62]">
-                A sealed letter from Suraj waiting for your eyes only.
+                A little birthday note from Suraj, ready whenever you are.
               </p>
 
               <button
@@ -124,7 +124,7 @@ export function Chapter6Letter({ onNext, onPrev }: Chapter6LetterProps) {
                   <div className="flex items-center gap-2 text-rose-500">
                     <Flower2 className="h-4 w-4" />
                     <span className="font-cinzel text-xs font-semibold tracking-wider text-[#8c3b56]">
-                      Sanctuary Letter
+                      Birthday Note
                     </span>
                   </div>
                   <span className="text-[11px] font-mono-code text-[#a0623a]">
@@ -181,21 +181,21 @@ export function Chapter6Letter({ onNext, onPrev }: Chapter6LetterProps) {
             <div className="mt-6 flex items-center gap-2 text-xs text-[#874A62]">
               <Check className="h-4 w-4 text-emerald-500" />
               <Sparkles className="h-3.5 w-3.5 text-pink-400" />
-              <span>Kept with love forever in your sanctuary</span>
+              <span>Glad you read it</span>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Story Chapter Navigation (Advances to final blessing once letter is opened) */}
+      {/* Story Chapter Navigation (Advances to final wish once letter is opened) */}
       <StoryFooterNav
         currentChapter={6}
         totalChapters={7}
         onNext={isOpen ? onNext : undefined}
         onPrev={onPrev}
-        nextChapterTitle="The Midnight Wish & Forever Blessing"
-        prevChapterTitle="The Sweetheart Melody"
-        nextButtonLabel="Tap here to reveal your final wish"
+        nextChapterTitle="Little Memories & Birthday Wish"
+        prevChapterTitle="The Vinyl Music Lounge"
+        nextButtonLabel="Tap here for the last page"
       />
     </motion.div>
   );

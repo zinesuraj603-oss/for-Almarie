@@ -18,7 +18,7 @@ const CHAPTER_TITLES = [
   'Treasured Moments Scrapbook',
   'The Vinyl Music Lounge',
   'A Letter for Marie',
-  'The Midnight Wish & Blessing',
+  'Little Memories & Birthday Wish',
 ];
 
 const pageVariants = {
@@ -58,11 +58,13 @@ export function App() {
 
   // Global Audio Controller State
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeFrameRef = useRef<number | null>(null);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.8);
+  const volumeRef = useRef(volume);
 
   const tracks = siteContent.playlist;
   const currentTrack = tracks[currentTrackIndex] || tracks[0];
@@ -73,19 +75,68 @@ export function App() {
   }, [currentChapter]);
 
   useEffect(() => {
+    volumeRef.current = volume;
     if (audioRef.current) {
       audioRef.current.volume = volume;
     }
   }, [volume]);
 
+  const cancelFadeIn = useCallback(() => {
+    if (fadeFrameRef.current !== null) {
+      cancelAnimationFrame(fadeFrameRef.current);
+      fadeFrameRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => cancelFadeIn, [cancelFadeIn]);
+
+  const playWithFadeIn = useCallback(
+    async (fadeDurationMs = 5000) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+
+      cancelFadeIn();
+      const targetVol = volumeRef.current;
+      const startVol = targetVol > 0 ? Math.min(0.03, targetVol) : 0;
+      audio.volume = startVol;
+
+      await audio.play();
+      setIsPlaying(true);
+
+      if (targetVol <= startVol || fadeDurationMs <= 0) {
+        audio.volume = targetVol;
+        return;
+      }
+
+      const startTime = performance.now();
+      const step = (now: number) => {
+        if (!audioRef.current || audioRef.current.paused) {
+          fadeFrameRef.current = null;
+          return;
+        }
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / fadeDurationMs);
+        // Quadratic ease-in keeps the opening bars soft before swelling up
+        const eased = progress * progress;
+        audioRef.current.volume = startVol + (targetVol - startVol) * eased;
+
+        if (progress < 1) {
+          fadeFrameRef.current = requestAnimationFrame(step);
+        } else {
+          fadeFrameRef.current = null;
+        }
+      };
+
+      fadeFrameRef.current = requestAnimationFrame(step);
+    },
+    [cancelFadeIn]
+  );
+
   const handleStartMusic = useCallback(() => {
     if (audioRef.current && !isPlaying) {
-      audioRef.current
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
+      playWithFadeIn(5000).catch(() => {});
     }
-  }, [isPlaying]);
+  }, [isPlaying, playWithFadeIn]);
 
   const handleGoToChapter = (chapter: number) => {
     if (chapter >= 1 && chapter <= 7) {
@@ -149,12 +200,12 @@ export function App() {
     if (!audio) return;
 
     if (isPlaying) {
+      cancelFadeIn();
       audio.pause();
       setIsPlaying(false);
     } else {
       try {
-        await audio.play();
-        setIsPlaying(true);
+        await playWithFadeIn(audio.currentTime < 1 ? 5000 : 1500);
       } catch {
         setIsPlaying(false);
       }
@@ -205,22 +256,31 @@ export function App() {
   };
 
   const handleVolumeChange = (newVol: number) => {
+    cancelFadeIn();
     const clamped = Math.max(0, Math.min(1, newVol));
+    volumeRef.current = clamped;
     setVolume(clamped);
     if (audioRef.current) {
       audioRef.current.volume = clamped;
     }
   };
 
-  const handleSelectTrack = useCallback((index: number) => {
-    setCurrentTrackIndex(index);
-    setCurrentTime(0);
-    setTimeout(() => {
-      if (audioRef.current) {
-        audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-      }
-    }, 60);
-  }, []);
+  const handleSelectTrack = useCallback(
+    (index: number) => {
+      const wasPlaying = isPlaying || (audioRef.current && !audioRef.current.paused);
+      setCurrentTrackIndex(index);
+      setCurrentTime(0);
+      setTimeout(() => {
+        if (!audioRef.current) return;
+        if (wasPlaying) {
+          audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+        } else {
+          playWithFadeIn(5000).catch(() => {});
+        }
+      }, 60);
+    },
+    [isPlaying, playWithFadeIn]
+  );
 
   return (
     <div className="relative min-h-screen w-full bg-[#FFF0F5] text-[#4a2135] selection:bg-pink-200">

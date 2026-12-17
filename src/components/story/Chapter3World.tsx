@@ -76,8 +76,8 @@ export function Chapter3World({
         </h2>
 
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#93546D] sm:text-base font-serif italic">
-          “Every little detail that makes Marie who she is — her selfless wish,
-          childhood memories, and all her favorite things.”
+          “A little snapshot of what makes you, you — your biggest wish,
+          childhood stories, and all your favourite things.”
         </p>
       </div>
 
@@ -276,7 +276,7 @@ export function Chapter3World({
 
             <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-amber-700">
               <Heart className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-              <span>Dedicated with endless respect by Suraj</span>
+              <span>Cheering you on, Suraj</span>
             </div>
           </div>
         </div>
@@ -308,7 +308,7 @@ export function Chapter3World({
               {favorites.colorName}
             </h4>
             <p className="mt-1 text-xs text-[#874A62]">
-              Midnight indigo and deep obsidian — calm, deep, and elegant like her.
+              Deep midnight blue — calm, cool, and classic.
             </p>
           </div>
 
@@ -324,7 +324,7 @@ export function Chapter3World({
               {favorites.flower}
             </h4>
             <p className="mt-1 text-xs text-[#874A62]">
-              Symbol of pure grace and quiet perfection in every shade.
+              Simple, pretty, and never over the top.
             </p>
           </div>
 
@@ -340,7 +340,7 @@ export function Chapter3World({
               {favorites.place}
             </h4>
             <p className="mt-1 text-xs text-[#874A62]">
-              Her peaceful sanctuary where comfort, safety, and cozy naps reside.
+              The comfiest spot to relax, recharge, and take good naps.
             </p>
           </div>
 
@@ -356,7 +356,7 @@ export function Chapter3World({
               {favorites.pet}s
             </h4>
             <p className="mt-1 text-xs text-[#874A62]">
-              Loyal companions with warm snuggles, gentle hearts, and wagging tails.
+              Always happy to see you, soft ears, zero drama.
             </p>
           </div>
 
@@ -375,7 +375,7 @@ export function Chapter3World({
               Music & Gaming
             </h4>
             <p className="mt-1 text-xs text-[#874A62]">
-              Getting lost in soundtracks, exploring game worlds, and sharing funny voice clips.
+              Getting lost in playlists, exploring game worlds, and sending funny voice clips.
             </p>
           </div>
 
@@ -391,7 +391,7 @@ export function Chapter3World({
               {favorites.artists.join(' · ')}
             </h4>
             <p className="mt-1 text-xs text-[#874A62]">
-              Incredible soulful vocals, timeless aesthetics, and deeply comforting melodies.
+              Great voices, chill vibes, and easy repeat listens.
             </p>
           </div>
         </div>

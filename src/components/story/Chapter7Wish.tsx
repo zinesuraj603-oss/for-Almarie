@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CalendarHeart,
@@ -23,12 +24,12 @@ const memories = [
     id: 'june',
     number: '01',
     label: 'MEMORY 01',
-    title: 'when we met',
+    title: 'When We Met',
     icon: CalendarHeart,
     color: '#F472B6',
     accentColor: '#fb7185',
     message:
-      'June 12. The day our story began. Who knew that one beginning would turn into so many little memories?',
+      "June 12. The day we first talked — didn't expect one random chat to turn into so many good memories.",
   },
   {
     id: 'babu',
@@ -39,7 +40,7 @@ const memories = [
     color: '#FB7185',
     accentColor: '#f43f5e',
     message:
-      'A tiny nickname that became a little part of our story.',
+      'A tiny nickname that just kind of stuck.',
   },
   {
     id: 'nights',
@@ -50,7 +51,7 @@ const memories = [
     color: '#C084FC',
     accentColor: '#a855f7',
     message:
-      'Our late-night talks… one conversation turning into hours of chatting. Somehow, there was always something more to say.',
+      'Our late-night talks… one quick chat turning into hours. Somehow there was always something more to say.',
   },
   {
     id: 'nicknames',
@@ -61,14 +62,14 @@ const memories = [
     color: '#FBBF24',
     accentColor: '#f59e0b',
     message:
-      "You're my Marie gold biscuit, and I'm old hag. Some nicknames are so random that they become unforgettable.",
+      "You're my Marie Gold biscuit, and I'm old hag. Honestly, the dumbest nicknames are always the best ones.",
   },
 ];
 
 type Memory = (typeof memories)[number];
 
 export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
-  const [openedMemories, setOpenedMemories] = useState<string[]>(['june', 'babu', 'nights', 'nicknames']);
+  const [openedMemories, setOpenedMemories] = useState<string[]>([]);
   const [activeMemory, setActiveMemory] = useState<Memory | null>(null);
   const [showFinale, setShowFinale] = useState(false);
 
@@ -109,15 +110,15 @@ export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
         </div>
 
         <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#A64D70]">
-          Page 7 · The Midnight Wish & Forever Blessing
+          Page 7 · Little Memories & Birthday Wish
         </p>
 
         <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-[#78344F] sm:text-4xl md:text-5xl">
-          The Midnight Wish & Forever Blessing
+          Little Memories & Birthday Wish
         </h2>
 
         <p className="mx-auto mt-3 max-w-lg font-serif text-sm italic text-[#92566D] sm:text-base">
-          “Four little memories from our story, and one timeless wish from my heart to yours.”
+          “A few favourite moments from us, plus one simple birthday wish.”
         </p>
       </div>
 
@@ -184,7 +185,9 @@ export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
             {/* Action to unlock final blessing */}
             <div className="mt-10 flex flex-col items-center">
               <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[#A64D70]">
-                All memories gathered · Ready for your birthday blessing
+                {openedMemories.length === memories.length
+                  ? 'All 4 memories read · Ready for the last card'
+                  : `${openedMemories.length} of ${memories.length} memories read · Open your wish anytime`}
               </p>
 
               <motion.button
@@ -199,7 +202,7 @@ export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
                 className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-pink-300 bg-gradient-to-r from-pink-400 via-rose-400 to-amber-400 px-9 py-4 text-sm font-semibold tracking-wide text-white shadow-[0_10px_35px_rgba(244,114,182,0.4)] transition-all hover:shadow-[0_14px_45px_rgba(244,114,182,0.6)] cursor-pointer"
               >
                 <Star className="h-4 w-4 fill-white text-white transition-transform group-hover:rotate-45" />
-                <span>Reveal Your Birthday Blessing</span>
+                <span>Open Birthday Wish</span>
                 <Sparkles className="h-4 w-4 text-amber-200" />
               </motion.button>
             </div>
@@ -227,19 +230,18 @@ export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
               {/* Tag */}
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-amber-50/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-[#85532A] shadow-sm">
                 <Sparkles className="h-3 w-3 text-amber-500" />
-                <span>A Blessing For Marie</span>
+                <span>For Marie</span>
                 <Sparkles className="h-3 w-3 text-amber-500" />
               </div>
 
               {/* Main Statement */}
               <h3 className="font-cinzel text-2xl font-bold leading-tight text-[#682643] sm:text-4xl">
-                Some people make ordinary days feel special.
+                Thank you for making ordinary days way brighter.
               </h3>
 
               <p className="mt-6 font-serif text-base italic leading-relaxed text-[#874A62] sm:text-lg">
-                “No matter where life takes you, I hope you always find reasons to
-                smile, dreams worth chasing, and little moments that make life
-                beautiful.”
+                “Hope this year brings you lots of laughs, good health for your
+                family, and everything you've been working toward.”
               </p>
 
               {/* Dedication */}
@@ -250,7 +252,7 @@ export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
                 </p>
 
                 <p className="mt-2 text-xs font-bold uppercase tracking-[0.25em] text-[#A64D70]">
-                  From Suraj · 2026 – Forever
+                  From Suraj · December 19
                 </p>
               </div>
 
@@ -283,60 +285,64 @@ export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
         )}
       </AnimatePresence>
 
-      {/* Memory Modal Popup */}
-      <AnimatePresence>
-        {activeMemory && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            data-modal="true"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveMemory(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-3xl border border-pink-200 bg-white/95 p-7 text-center shadow-2xl backdrop-blur-xl sm:p-9"
-            >
-              <div
-                className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm"
-                style={{
-                  backgroundColor: `${activeMemory.color}20`,
-                  color: activeMemory.color,
-                }}
-              >
-                <activeMemory.icon size={26} className="fill-current" />
-              </div>
-
-              <span className="mt-4 block text-[10px] font-bold uppercase tracking-[0.25em] text-[#A64D70]">
-                {activeMemory.label}
-              </span>
-
-              <h4 className="mt-1 font-cinzel text-xl font-bold text-[#682643]">
-                {activeMemory.title}
-              </h4>
-
-              <p className="mt-4 font-serif text-sm italic leading-relaxed text-[#874A62]">
-                "{activeMemory.message}"
-              </p>
-
-              <button
-                type="button"
+      {/* Memory Modal Popup (portaled to body so it always renders above the sticky header) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeMemory && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                data-modal="true"
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setActiveMemory(null)}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:scale-105 cursor-pointer"
               >
-                <span>Keep this memory close</span>
-                <Heart size={14} className="fill-white" />
-              </button>
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  initial={{ scale: 0.94, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.96 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-md rounded-3xl border border-pink-200 bg-white/95 p-7 text-center shadow-2xl backdrop-blur-xl sm:p-9"
+                >
+                  <div
+                    className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm"
+                    style={{
+                      backgroundColor: `${activeMemory.color}20`,
+                      color: activeMemory.color,
+                    }}
+                  >
+                    <activeMemory.icon size={26} className="fill-current" />
+                  </div>
+
+                  <span className="mt-4 block text-[10px] font-bold uppercase tracking-[0.25em] text-[#A64D70]">
+                    {activeMemory.label}
+                  </span>
+
+                  <h4 className="mt-1 font-cinzel text-xl font-bold text-[#682643]">
+                    {activeMemory.title}
+                  </h4>
+
+                  <p className="mt-4 font-serif text-sm italic leading-relaxed text-[#874A62]">
+                    "{activeMemory.message}"
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveMemory(null)}
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:scale-105 cursor-pointer"
+                  >
+                    <span>Close</span>
+                    <Heart size={14} className="fill-white" />
+                  </button>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
 
       {/* Navigation Footer for Chapter 7 */}
       <div className="mt-12 flex items-center justify-between w-full max-w-2xl border-t border-pink-200/60 pt-6">
@@ -349,14 +355,25 @@ export function Chapter7Wish({ onRestart, onPrev }: Chapter7WishProps) {
           <span>Previous: Page 6 · A Letter for Marie</span>
         </button>
 
-        <button
-          type="button"
-          onClick={onRestart}
-          className="inline-flex items-center gap-2 rounded-full border border-pink-300 bg-pink-100/80 px-4 py-2 text-xs font-semibold text-[#874A62] shadow-sm hover:bg-pink-200/80 cursor-pointer"
-        >
-          <RotateCcw className="h-4 w-4 text-pink-500" />
-          <span>Replay Story from Beginning</span>
-        </button>
+        {showFinale ? (
+          <button
+            type="button"
+            onClick={() => setShowFinale(false)}
+            className="inline-flex items-center gap-2 rounded-full border border-pink-300 bg-pink-100/80 px-4 py-2 text-xs font-semibold text-[#874A62] shadow-sm hover:bg-pink-200/80 cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4 text-pink-500" />
+            <span>Back to Memories</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onRestart}
+            className="inline-flex items-center gap-2 rounded-full border border-pink-300 bg-pink-100/80 px-4 py-2 text-xs font-semibold text-[#874A62] shadow-sm hover:bg-pink-200/80 cursor-pointer"
+          >
+            <RotateCcw className="h-4 w-4 text-pink-500" />
+            <span>Replay Story from Beginning</span>
+          </button>
+        )}
       </div>
     </motion.div>
   );

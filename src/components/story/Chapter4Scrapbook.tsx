@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Camera,
@@ -76,7 +77,7 @@ export function Chapter4Scrapbook({ onNext, onPrev }: Chapter4ScrapbookProps) {
         </h2>
 
         <p className="mx-auto mt-3 max-w-md font-serif text-sm italic text-[#92566D] sm:text-base">
-          “Every photograph holds a little feeling, a smile, and a reminder of how special you are.”
+          “A few favourite snapshots that never fail to bring a smile.”
         </p>
       </div>
 
@@ -147,84 +148,89 @@ export function Chapter4Scrapbook({ onNext, onPrev }: Chapter4ScrapbookProps) {
         ))}
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedPhoto !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            role="dialog"
-            aria-modal="true"
-            data-modal="true"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFF0F5]/95 p-4 backdrop-blur-xl"
-            onClick={closeViewer}
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={closeViewer}
-              aria-label="Close photo viewer"
-              className="absolute right-4 top-4 z-30 rounded-full border border-pink-300 bg-white/90 p-2.5 text-[#8E4263] shadow transition hover:bg-pink-100"
-            >
-              <X className="h-5 w-5" />
-            </button>
+      {/* Lightbox Modal (portaled to body so it always renders above the sticky header) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedPhoto !== null && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                data-modal="true"
+                className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFF0F5] p-4 sm:p-6"
+                onClick={closeViewer}
+              >
+                {/* Close Button */}
+                <button
+                  type="button"
+                  onClick={closeViewer}
+                  aria-label="Close photo viewer"
+                  className="fixed right-4 top-4 z-50 rounded-full border border-pink-300 bg-white p-2.5 text-[#8E4263] shadow-md transition hover:bg-pink-100 cursor-pointer sm:right-6 sm:top-6"
+                >
+                  <X className="h-5 w-5" />
+                </button>
 
-            {/* Previous Button */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                showPrevious();
-              }}
-              aria-label="Previous photo"
-              className="absolute left-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-pink-300 bg-white/90 p-2.5 text-[#8E4263] shadow transition hover:bg-pink-100 sm:left-6"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
+                {/* Previous Button */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showPrevious();
+                  }}
+                  aria-label="Previous photo"
+                  className="fixed left-3 top-1/2 z-50 -translate-y-1/2 rounded-full border border-pink-300 bg-white p-2.5 text-[#8E4263] shadow-md transition hover:bg-pink-100 cursor-pointer sm:left-6"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
 
-            {/* Image Stage */}
-            <motion.div
-              key={selectedPhoto}
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative z-10 flex max-h-[85vh] w-full max-w-3xl flex-col items-center"
-            >
-              <div className="overflow-hidden rounded-3xl border border-pink-200 bg-white p-2 shadow-2xl">
-                <img
-                  src={photos[selectedPhoto].src}
-                  alt={photos[selectedPhoto].caption}
-                  className="max-h-[65vh] max-w-full rounded-2xl object-contain"
-                />
-              </div>
+                {/* Image Stage */}
+                <motion.div
+                  key={selectedPhoto}
+                  initial={{ scale: 0.94, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.96 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative z-10 flex max-h-[85vh] w-full max-w-3xl flex-col items-center"
+                >
+                  <div className="overflow-hidden rounded-3xl border border-pink-200 bg-white p-2 shadow-2xl">
+                    <img
+                      src={photos[selectedPhoto].src}
+                      alt={photos[selectedPhoto].caption}
+                      className="max-h-[65vh] max-w-full rounded-2xl object-contain"
+                    />
+                  </div>
 
-              <p className="mt-4 text-center font-serif text-lg italic text-[#78344F] sm:text-xl">
-                "{photos[selectedPhoto].caption}"
-              </p>
+                  <p className="mt-4 text-center font-serif text-lg italic text-[#78344F] sm:text-xl">
+                    "{photos[selectedPhoto].caption}"
+                  </p>
 
-              <span className="mt-1 flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-[#A64D70]">
-                <Sparkles className="h-3 w-3" />
-                {selectedPhoto + 1} of {photos.length}
-                <Sparkles className="h-3 w-3" />
-              </span>
-            </motion.div>
+                  <span className="mt-1 flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-[#A64D70]">
+                    <Sparkles className="h-3 w-3" />
+                    {selectedPhoto + 1} of {photos.length}
+                    <Sparkles className="h-3 w-3" />
+                  </span>
+                </motion.div>
 
-            {/* Next Button */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                showNext();
-              }}
-              aria-label="Next photo"
-              className="absolute right-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-pink-300 bg-white/90 p-2.5 text-[#8E4263] shadow transition hover:bg-pink-100 sm:right-6"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
-          </motion.div>
+                {/* Next Button */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showNext();
+                  }}
+                  aria-label="Next photo"
+                  className="fixed right-3 top-1/2 z-50 -translate-y-1/2 rounded-full border border-pink-300 bg-white p-2.5 text-[#8E4263] shadow-md transition hover:bg-pink-100 cursor-pointer sm:right-6"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
 
       {/* Story Chapter Navigation */}
       <StoryFooterNav

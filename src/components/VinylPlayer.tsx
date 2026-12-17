@@ -179,7 +179,7 @@ export function VinylPlayer({
           <motion.div
             animate={{ rotate: isPlaying ? 360 : 0 }}
             transition={{
-              duration: 3.5,
+              duration: 4,
               repeat: isPlaying ? Infinity : 0,
               ease: 'linear',
             }}
@@ -192,35 +192,37 @@ export function VinylPlayer({
             <div className="absolute inset-12 rounded-full border border-neutral-700/50" />
             <div className="absolute inset-16 rounded-full border border-neutral-800/70" />
 
-            {/* Specular sheen on vinyl */}
+            {/* Specular sheen on vinyl (rotates subtly with record) */}
             <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_25%,rgba(255,255,255,0.18),transparent_60%)]" />
+          </motion.div>
 
-            {/* Center Label / Album Cover */}
-            <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-[#1c181b] shadow-inner sm:h-28 sm:w-28">
+          {/* Upright Center Label / Album Cover (kept upright so photos don't flip upside-down) */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-[#1c181b] shadow-lg ring-2 ring-pink-200/60 sm:h-28 sm:w-28">
               <img
                 src={currentTrack.cover}
                 alt={currentTrack.title}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-pink-900/10" />
-              {/* Center Spindle Hole */}
-              <div className="absolute h-4 w-4 rounded-full border-2 border-neutral-800 bg-white shadow-md" />
+              <div className="absolute inset-0 bg-pink-900/5" />
             </div>
-          </motion.div>
+          </div>
 
           {/* Tonearm Needle */}
           <motion.div
-            animate={{ rotate: isPlaying ? 16 : 0 }}
+            animate={{ rotate: isPlaying ? 18 : 2 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             style={{ transformOrigin: 'top right' }}
-            className="pointer-events-none absolute -right-4 -top-3 z-20 h-40 w-16"
+            className="pointer-events-none absolute -right-5 -top-3 z-20 h-40 w-16"
           >
-            {/* Pivot */}
-            <div className="absolute right-2 top-2 h-6 w-6 rounded-full border-2 border-pink-300 bg-gradient-to-br from-pink-200 to-rose-300 shadow-md" />
+            {/* Base Mount */}
+            <div className="absolute right-0.5 top-0.5 flex h-8 w-8 items-center justify-center rounded-full border border-pink-200 bg-white/95 shadow-md">
+              <div className="h-4 w-4 rounded-full bg-gradient-to-br from-pink-300 to-rose-400" />
+            </div>
             {/* Metallic Arm */}
-            <div className="absolute right-4 top-6 h-28 w-1 rounded-full bg-gradient-to-b from-slate-400 via-slate-300 to-slate-500 shadow-sm" />
-            {/* Cartridge */}
-            <div className="absolute bottom-4 right-2 h-5 w-4 rounded-sm bg-neutral-800 shadow" />
+            <div className="absolute right-4 top-7 h-24 w-1 rounded-full bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 shadow-sm" />
+            {/* Cartridge Headshell */}
+            <div className="absolute bottom-6 right-2.5 h-5 w-3.5 rotate-12 rounded-sm border border-pink-200/60 bg-neutral-800 shadow" />
           </motion.div>
         </div>
 
@@ -233,7 +235,7 @@ export function VinylPlayer({
             {currentTrack.title}
           </h3>
           <p className="mt-1 text-xs text-[#9E5D77] italic font-serif">
-            A song that reminds me of your smile
+            {isPlaying ? 'Now spinning' : 'Press play to spin'}
           </p>
         </div>
 
